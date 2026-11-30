@@ -2,6 +2,10 @@ class Subject < ApplicationRecord
   belongs_to :teacher
   has_many :sections, dependent: :destroy, inverse_of: :subject
 
+  validates :name, presence: true
+  validates :number_of_units, numericality: { only_integer: true, greater_than: 0 }
+  validates :per_unit_rate, numericality: { greater_than_or_equal_to: 0 }
+
   after_create :update_teacher_salary
   after_update :update_after_change
   before_destroy :store_teacher

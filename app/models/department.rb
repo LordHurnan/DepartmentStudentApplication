@@ -1,7 +1,9 @@
 class Department < ApplicationRecord
-  has_many :students, dependent: :destroy
-  has_many :teachers, dependent: :destroy
-  has_many :laboratories, dependent: :destroy
+  has_many :students, dependent: :restrict_with_error
+  has_many :teachers, dependent: :restrict_with_error
+  has_many :laboratories, dependent: :restrict_with_error
+
+  validates :name, presence: true, uniqueness: { case_sensitive: false }
 
   def display_info
     "#{name} (#{students_count} students, #{teachers_count} teachers, #{laboratory} labs)"

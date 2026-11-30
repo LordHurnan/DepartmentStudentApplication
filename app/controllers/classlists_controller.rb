@@ -80,11 +80,24 @@ class ClasslistsController < ApplicationController
     end
   end
 
-  # DELETE /classlists/1 or /classlists/1.json
+    # DELETE /classlists/1 or /classlists/1.json
   def destroy
     student = Student.find_by(id: params[:from_student])
 
-    @classlist.destroy!
+    begin
+      @classlist.destroy!
+    rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotDestroyed => e
+      message = @classlist.errors.full_messages.to_sentence.presence || e.message
+
+      return respond_to do |format|
+        format.html do
+          redirect_to(student || classlists_path, alert: message, status: :see_other)
+        end
+        format.json do
+          render json: { error: message }, status: :unprocessable_content
+        end
+      end
+    end
 
     respond_to do |format|
       format.html do
@@ -92,10 +105,7 @@ class ClasslistsController < ApplicationController
                     notice: "Classlist was successfully destroyed.",
                     status: :see_other
       end
-
-      format.json do
-        head :no_content
-      end
+      format.json { head :no_content }
     end
   end
 

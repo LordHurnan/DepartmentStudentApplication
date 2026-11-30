@@ -1,13 +1,21 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
+  name: Maria Santos
+  slug: maria-santos
   year_level: 1
-  program: MyString
+  program: BSCS
   department: one
+  subject_count: 1
+  number_of_units: 3
+  tuition_fee: 1500
 
 two:
-  name: MyString
-  year_level: 1
-  program: MyString
+  name: Juan Dela Cruz
+  slug: juan-dela-cruz
+  year_level: 2
+  program: BSIT
   department: two
+  subject_count: 1
+  number_of_units: 3
+  tuition_fee: 1350

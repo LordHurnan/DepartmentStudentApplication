@@ -53,11 +53,15 @@ class DepartmentsController < ApplicationController
 
   # DELETE /departments/1 or /departments/1.json
   def destroy
-    @department.destroy!
-
     respond_to do |format|
-      format.html { redirect_to departments_path, notice: "Department was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+      if @department.destroy
+        format.html { redirect_to departments_path, notice: "Department was successfully destroyed.", status: :see_other }
+        format.json { head :no_content }
+      else
+        message = @department.errors.full_messages.to_sentence
+        format.html { redirect_to departments_path, alert: message, status: :see_other }
+        format.json { render json: { error: message }, status: :unprocessable_content }
+      end
     end
   end
 
