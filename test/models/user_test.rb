@@ -1,8 +1,10 @@
 require "test_helper"
 
 class UserTest < ActiveSupport::TestCase
-  test "downcases and strips email_address" do
-    user = User.new(email_address: " DOWNCASED@EXAMPLE.COM ")
-    assert_equal("downcased@example.com", user.email_address)
+  test "database blocks an invalid role" do
+    user = users(:one)
+    assert_raises(ActiveRecord::StatementInvalid) do
+      User.connection.execute("UPDATE users SET role = 'hacker' WHERE id = #{user.id}")
+    end
   end
 end

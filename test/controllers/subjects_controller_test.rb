@@ -94,6 +94,7 @@ class SubjectsControllerTest < ActionDispatch::IntegrationTest
         subject: {
           name: "Admin Created Subject",
           teacher_id: @subject.teacher_id,
+          number_of_units: 3,
           per_unit_rate: 500
         }
       }

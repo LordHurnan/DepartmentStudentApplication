@@ -1,9 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
+  name: Programming 1
+  number_of_units: 3
+  per_unit_rate: 500
   teacher: one
 
 two:
-  name: MyString
+  name: Networking 1
+  number_of_units: 3
+  per_unit_rate: 450
   teacher: two

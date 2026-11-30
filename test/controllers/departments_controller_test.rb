@@ -124,13 +124,27 @@ class DepartmentsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Admin Updated Location", @department.location
   end
 
-  test "admin can delete a department" do
+  test "admin can delete a department that has no records" do
     sign_in_as users(:admin)
 
+    department = Department.create!(name: "Temporary Department")
+
     assert_difference("Department.count", -1) do
-      delete department_url(@department)
+      delete department_url(department)
     end
 
     assert_redirected_to departments_url
   end
+
+  test "department with students, teachers or labs cannot be deleted" do
+    sign_in_as users(:admin)
+
+    assert_no_difference("Department.count") do
+      delete department_url(departments(:one))
+    end
+
+    assert_redirected_to departments_url
+    assert flash[:alert].present?
+  end
+
 end

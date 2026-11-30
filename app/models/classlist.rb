@@ -35,24 +35,29 @@ class Classlist < ApplicationRecord
   end
 
   def add_subject_to(a_student, a_subject)
-    a_student.reload
+  a_student.reload
 
-    a_student.subject_count += 1
-    a_student.number_of_units += a_subject.number_of_units
-    a_student.tuition_fee +=
-      a_subject.number_of_units * a_subject.per_unit_rate
+  a_student.subject_count += 1
+  a_student.number_of_units += a_subject.number_of_units
+  a_student.tuition_fee += a_subject.number_of_units * a_subject.per_unit_rate
 
-    a_student.save!
-  end
+  save_student!(a_student)
+end
 
-  def remove_subject_from(a_student, a_subject)
-    a_student.reload
+def remove_subject_from(a_student, a_subject)
+  a_student.reload
 
-    a_student.subject_count -= 1
-    a_student.number_of_units -= a_subject.number_of_units
-    a_student.tuition_fee -=
-      a_subject.number_of_units * a_subject.per_unit_rate
+  a_student.subject_count -= 1
+  a_student.number_of_units -= a_subject.number_of_units
+  a_student.tuition_fee -= a_subject.number_of_units * a_subject.per_unit_rate
 
-    a_student.save!
-  end
+  save_student!(a_student)
+end
+
+def save_student!(a_student)
+  a_student.save!
+rescue ActiveRecord::RecordInvalid => e
+  errors.add(:base, "Student could not be updated: #{e.record.errors.full_messages.to_sentence}")
+  raise
+end
 end

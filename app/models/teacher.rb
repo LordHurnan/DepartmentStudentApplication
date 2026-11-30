@@ -10,6 +10,15 @@ class Teacher < ApplicationRecord
   belongs_to :department, counter_cache: :teachers_count
   has_many :subjects, dependent: :destroy
 
+  before_validation { self.email = email.to_s.strip.downcase.presence }
+
+  validates :name, presence: true
+  validates :email, presence: true,
+            format: { with: URI::MailTo::EMAIL_REGEXP },
+            uniqueness: { case_sensitive: false }
+  validates :per_unit_rate, presence: true,
+            numericality: { greater_than_or_equal_to: 0 }
+
   after_update :update_salary_if_rate_changed
 
   def self.ransackable_attributes(auth_object = nil)
@@ -26,8 +35,7 @@ class Teacher < ApplicationRecord
 
   def update_monthly_salary
     total_units = subjects.sum(:number_of_units)
-    self.monthly_salary = total_units * per_unit_rate.to_d
-    save!
+    update_column(:monthly_salary, total_units * per_unit_rate.to_d)
   end
 
   private
